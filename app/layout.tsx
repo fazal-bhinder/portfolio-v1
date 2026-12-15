@@ -1,57 +1,57 @@
 import type { Metadata, Viewport } from "next";
-import { IBM_Plex_Mono, Sora, Syncopate } from "next/font/google";
+import { Host_Grotesk } from "next/font/google";
 import "./globals.css";
-import { MotionRoot } from "./components/ui/motion";
-import { SoundProvider } from "./components/ui/sound";
+import { Provider as ThemeProvider } from "./theme/provider";
+import { SoundProvider } from "./components/sound";
+import { Smooth } from "./components/smooth";
+import { Header } from "./components/header";
+import { Gl } from "./components/gl";
+import { Preloader } from "./components/preloader";
+import { Scope } from "./components/sound";
+import { GL_GATE } from "./gl/gate";
 
-// wide, tracked capitals: the film-title voice
-const title = Syncopate({
-  weight: ["400", "700"],
+// the only typeface, in the only weight
+const grotesk = Host_Grotesk({
+  weight: "600",
   subsets: ["latin"],
-  variable: "--font-syncopate",
-  display: "swap",
-});
-
-// narration and body
-const sans = Sora({
-  subsets: ["latin"],
-  variable: "--font-sora",
-  display: "swap",
-});
-
-// mission-log and instrument readouts
-const mono = IBM_Plex_Mono({
-  weight: ["400", "500"],
-  subsets: ["latin"],
-  variable: "--font-plex-mono",
+  variable: "--font-grotesk",
   display: "swap",
 });
 
 export const metadata: Metadata = {
-  title: "Fazal Singh",
+  title: { default: "Fazal Singh, full stack engineer", template: "%s — Fazal Singh" },
   description:
-    "Fazal Singh, full stack engineer. Built Carpetstory’s store, an AI marketing platform, and a CRM two companies run their sales on.",
+    "Fazal Singh, full stack engineer in Jaipur. I own the tech for three brands at House of Dotone, and build my own tools on the side.",
 };
 
-// browser chrome and scrollbars match the void
 export const viewport: Viewport = {
-  themeColor: "#03040a",
-  colorScheme: "dark",
+  themeColor: "#000",
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en">
-      <body
-        className={`${title.variable} ${sans.variable} ${mono.variable} font-sans text-star antialiased`}
-      >
-        <SoundProvider>
-          <MotionRoot>{children}</MotionRoot>
-        </SoundProvider>
+    // next-themes sets the theme class before first paint
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: GL_GATE }} />
+      </head>
+      <body className={`${grotesk.variable} font-sans font-semibold antialiased`}>
+        <ThemeProvider>
+          <SoundProvider>
+            <a
+              href="#main"
+              className="sr-only focus-visible:not-sr-only focus-visible:fixed focus-visible:left-2.5 focus-visible:top-2.5 focus-visible:z-50 focus-visible:bg-fg focus-visible:px-4 focus-visible:py-3 focus-visible:text-bg"
+            >
+              Skip to main content
+            </a>
+            <Gl />
+            <Smooth />
+            <Header />
+            <Scope />
+            <Preloader />
+            {children}
+          </SoundProvider>
+        </ThemeProvider>
       </body>
     </html>
   );

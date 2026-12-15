@@ -6,7 +6,7 @@ export function Provider({ children }: { children: React.ReactNode }) {
     <ThemeProvider 
       attribute="class" 
       defaultTheme="dark" 
-      enableSystem={true}
+      enableSystem={false}
       disableTransitionOnChange={false}
     >
       {children}

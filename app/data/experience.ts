@@ -17,36 +17,36 @@ export const experience: Experience[] = [
   {
     id: 1,
     company: "House of Dotone",
-    position: "Full Stack Engineer · Carpetstory, The Spectre",
+    position: "Full Stack Engineer · Carpetstory, Shallymar, The Spectre",
     duration: "Apr. 2026 – Present",
     summary:
-      "I take products from first commit to production: a store, an AI marketing platform, and a client CRM.",
+      "I own the tech for three brands: the backend that runs their operations, the console the team works in, a sales CRM, and their websites.",
     highlights: [
       {
-        title: "Carpetstory store",
-        detail: "Built from scratch in English, French and German. Image payloads cut by 33%.",
+        title: "Operations backend",
+        detail:
+          "One service behind three brands: email replies sent on approval, WhatsApp, Discord approvals, Instagram publishing and Shopify stock. Self-hosted on free-tier cloud.",
       },
       {
-        title: "AI marketing backend",
-        detail: "Drafts posts and campaigns, publishes on human approval. Search quality up 54.5% (MRR).",
+        title: "Team console",
+        detail: "The dashboard the team runs the brands from. Next.js on Cloudflare Workers.",
       },
       {
-        title: "Ameck CRM",
-        detail: "A client prototype turned into a production CRM that two companies run sales on.",
+        title: "Revenue OS",
+        detail: "A sales CRM for more than one company, with AI-drafted replies that a person approves.",
       },
       {
-        title: "Lead research",
-        detail: "Python and Playwright automation that found 2,581 verified B2B contacts.",
+        title: "Three websites",
+        detail: "Carpetstory in three languages with a public MCP server, Shallymar, and The Spectre.",
       },
     ],
     points: [
-      "Built carpetstory.one from scratch, giving a Jaipur rug exporter its own online store for interior designers in the US and Europe, in English, French and German.",
-      "Set up Sanity CMS so the team adds rugs on its own, and cut image payloads by 33% with a custom CDN loader.",
-      "Built the backend of our AI marketing platform, which drafts Instagram posts and email campaigns and publishes them once a person approves.",
-      "Rebuilt the platform's search over full-text and embeddings, lifting retrieval quality (MRR) by 54.5%, and moved it off paid hosting onto our own Oracle Cloud servers.",
-      "Turned a client’s prototype into a production sales CRM for Ameck Business House, now used by two companies. Their last 6 feature requests went live the same day.",
-      "Launched shallymar.com for our art-rug line, with a video pipeline that cuts launch reels to the beat of the music.",
-      "Automated lead research with Python and Playwright, giving the sales team 2,581 verified B2B contacts across the US, Canada, the UK and India.",
+      "Own the tech build for House of Dotone's three brands, with merge and deploy authority.",
+      "Run the operations backend (FastAPI, Postgres with pgvector) on Oracle Cloud's free tier: approval-gated email replies, WhatsApp, Discord approvals, Instagram publishing and Shopify stock.",
+      "Built the team console in Next.js and moved it, and the Carpetstory site, to Cloudflare Workers.",
+      "Built Revenue OS, a multi-company sales CRM with row-level security and an email bridge that never sends twice.",
+      "Took over carpetstory.co: domain move, search work in English, French and German, and a public MCP server for the catalogue.",
+      "Built shallymar.com and rebuilt thespectre.one.",
     ],
     isActive: true,
   },

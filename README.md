@@ -9,7 +9,7 @@ It showcases my skills, projects, and professional journey in a visually engagin
 ## 🚀 Features
 
 - **About Me**: A brief introduction and my professional philosophy.
-- **Skills**: A visual display of my technical stack and tools.
+- **Experience & toolkit**: On the about page, with results in numbers.
 - **Projects**: Highlights of my best work, with images and descriptions.
 - **Responsive Design**: Looks great on any device.
 - **Dark/Light Theme**: Switch between themes for your viewing comfort.
@@ -22,7 +22,7 @@ It showcases my skills, projects, and professional journey in a visually engagin
 - **Framework**: Next.js (React)
 - **Styling**: Tailwind CSS
 - **TypeScript**: For type safety and better developer experience
-- **Animations**: GSAP, Framer Motion
+- **Animations**: CSS (scroll-driven where supported), Lenis for smooth scroll
 - **Deployment**: Vercel (recommended)
 
 ---

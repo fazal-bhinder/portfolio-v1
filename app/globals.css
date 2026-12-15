@@ -1,204 +1,294 @@
 @import "tailwindcss";
 
 /*
- * A space film. One theme: the void, starlight, and a single cold accent.
- * Planets bring their own colour; the interface never does.
- * Shape rule: everything is sharp, with hairline borders.
+ * One typeface in one weight, two colours, a 12-column grid.
+ * The layout stays quiet so the motion can be the loud part.
+ * Everything here works without JavaScript: reveals are CSS animations,
+ * so a script failure can never leave the page blank.
  */
 :root {
   color-scheme: dark;
-  --void: #03040a;
-  --star: #f3efe6;
-  --dim: #8b91a5;
-  --line: rgb(243 239 230 / 0.16);
-  --ion: #9fd3ff;
+  --bg: #000;
+  --fg: #fff;
+  --ease-out: cubic-bezier(0.25, 1, 0.5, 1);
+  /* scroll velocity in px per frame, written by components/smooth.tsx */
+  --v: 0;
+}
+
+html.light {
+  color-scheme: light;
+  --bg: #fff;
+  --fg: #000;
 }
 
 @theme inline {
-  --color-void: var(--void);
-  --color-star: var(--star);
-  --color-dim: var(--dim);
-  --color-line: var(--line);
-  --color-ion: var(--ion);
-  --font-sans: var(--font-sora);
-  --font-title: var(--font-syncopate);
-  --font-mono: var(--font-plex-mono);
+  --color-bg: var(--bg);
+  --color-fg: var(--fg);
+  --font-sans: var(--font-grotesk), Arial, sans-serif;
+  /* the two display sizes; everything else is body size */
+  --text-d2: clamp(1.25rem, 0.95rem + 1.1vw, 1.875rem);
+  --text-d2--line-height: 1.05;
+  --text-d1: clamp(2.75rem, 10.5vw, 7.5rem);
+  --text-d1--line-height: 0.88;
 }
 
-@theme {
-  --ease-out-quint: cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-/* Screen-shape variants.
-   pin:   wide AND tall enough to hold a pinned full-screen scene. A phone on
-          its side is wide but only ~390px tall, so width alone is not enough.
-   short: too little height for a full-screen title card (landscape phones). */
-@custom-variant pin {
-  @media (min-width: 768px) and (min-height: 680px) {
-    @slot;
-  }
-}
-@custom-variant short {
-  @media (max-height: 560px) {
-    @slot;
-  }
-}
-
-/* Motion measures scroll offsets against the root; it wants it positioned */
 html {
-  position: relative;
-  background: var(--void);
-  /* anchors and focused elements land clear of the fixed HUD bars */
-  scroll-padding-block: 4.5rem 4rem;
-  -webkit-tap-highlight-color: rgb(159 211 255 / 0.18);
+  background: var(--bg);
 }
 
-/* no double-tap-zoom delay on anything tappable */
-a,
-button {
-  touch-action: manipulation;
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-size: 0.8125rem;
+  line-height: 1.43;
+  letter-spacing: -0.01em;
+  font-variant-ligatures: none;
+  overflow-x: clip;
 }
 
-/* on mouse-driven screens the page should not rubber-band past its ends;
-   touch screens keep the default so pull-to-refresh still works */
-@media (pointer: fine) {
-  html {
-    overscroll-behavior: none;
+@media (width >= 80rem) {
+  body {
+    font-size: 0.875rem;
   }
 }
 
 ::selection {
-  background: var(--ion);
-  color: var(--void);
+  background: var(--fg);
+  color: var(--bg);
 }
 
 :focus-visible {
-  outline: 1px solid var(--ion);
-  outline-offset: 4px;
+  outline: 2px solid currentColor;
+  outline-offset: 2px;
 }
 
-/* ---------- nebula: the colour of space drifts from act to act ----------
-   hud.tsx writes data-act on <html>; registered properties let the two
-   colours cross-fade instead of snapping. */
-@property --neb-a {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: #0b1c4d;
+/* the arrow everywhere, not the text caret, except where you can click or type */
+html {
+  cursor: default;
 }
-@property --neb-b {
-  syntax: "<color>";
-  inherits: false;
-  initial-value: #1c0f3d;
+a,
+button,
+input[type="range"] {
+  cursor: pointer;
 }
 
-/* The colours live on .nebula itself and do not inherit: animating an
-   inherited property on <html> restyles every element on the page, every
-   frame, for the whole 2.4s. */
-html[data-act="origin"] .nebula {
-  --neb-a: #08304a;
-  --neb-b: #0f1a4a;
-}
-html[data-act="log"] .nebula {
-  --neb-a: #24124f;
-  --neb-b: #0a2247;
-}
-html[data-act="worlds"] .nebula {
-  --neb-a: #0a2f3a;
-  --neb-b: #2a1238;
-}
-html[data-act="instruments"] .nebula {
-  --neb-a: #0c1f52;
-  --neb-b: #062c3a;
-}
-html[data-act="transmission"] .nebula {
-  --neb-a: #3a1d06;
-  --neb-b: #1a0a14;
+/* in a group of links, the ones you are not pointing at step back */
+@media (hover: hover) {
+  [data-links] :is(a, button) {
+    transition: opacity 0.2s var(--ease-out);
+  }
+  [data-links]:has(:is(a, button):hover) :is(a, button):not(:hover) {
+    opacity: 0.45;
+  }
 }
 
-.nebula {
-  transition: --neb-a 2.4s ease, --neb-b 2.4s ease;
-  background:
-    radial-gradient(60vmax 45vmax at 18% 22%, var(--neb-a), transparent 70%),
-    radial-gradient(55vmax 50vmax at 86% 78%, var(--neb-b), transparent 70%);
-  opacity: 0.55;
+/* small text links get a taller tap area on touch screens */
+@media (pointer: coarse) {
+  [data-links] :is(a, button) {
+    position: relative;
+  }
+  [data-links] :is(a, button)::after {
+    content: "";
+    position: absolute;
+    inset: -6px 0;
+  }
 }
 
-/* ---------- film titles ----------
-   Each letter is its own span (ui/motion.tsx <Title>). Letters resolve out of
-   a blur one after another, the way a title card fades up. */
-.title {
-  text-wrap: balance;
-}
-
-.title [data-l] {
+/* the arrow on outbound links: hidden until asked for */
+.out {
   display: inline-block;
+  font-size: 0.6em;
+  vertical-align: 0.5em;
+  margin-left: 0.15em;
+  opacity: 0.55;
+  transition:
+    opacity 0.2s var(--ease-out),
+    transform 0.3s var(--ease-out);
+}
+a:is(:hover, :focus-visible) .out {
+  opacity: 1;
+  transform: translate(0.15em, -0.15em);
 }
 
-.title[data-anim="view"]:not([data-in]) [data-l] {
+/* ---------- motion ---------- */
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(var(--lift, 3rem));
+  }
+}
+
+@keyframes sweep {
+  from {
+    clip-path: inset(-10% 100% -10% -5%);
+  }
+  to {
+    clip-path: inset(-10% -5% -10% -5%);
+  }
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* on load: each item waits its turn (--i) behind the name's sweep */
+  .rise {
+    animation: rise 1s var(--ease-out) both;
+    animation-delay: calc(var(--d, 0s) + var(--i, 0) * 80ms);
+  }
+
+  .sweep {
+    animation: sweep 1.6s var(--ease-out) both;
+  }
+
+  .page-in {
+    animation: page-in 0.5s var(--ease-out) both;
+  }
+
+  /* below the fold: rise as the element scrolls in, where the browser can */
+  @supports (animation-timeline: view()) {
+    .rise-view {
+      animation: rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 60%;
+    }
+  }
+
+  /* scroll speed leans the pictures and splits the name's colours */
+  .lean {
+    transform: skewY(calc(var(--v) * 0.07deg));
+    transition: transform 0.4s var(--ease-out);
+    will-change: transform;
+  }
+
+  .split {
+    text-shadow:
+      calc(var(--v) * -0.6px) 0 0 rgb(255 40 80 / 0.9),
+      calc(var(--v) * 0.6px) 0 0 rgb(0 210 255 / 0.9);
+  }
+}
+
+/* ---------- the WebGL layer (see app/gl/engine.ts) ---------- */
+
+/* waiting for the canvas: keep the page back, but never for long */
+@keyframes gl-give-up {
+  to {
+    opacity: 1;
+  }
+}
+html.gl-pending main {
+  opacity: 0;
+  animation: gl-give-up 0s 3s forwards;
+}
+
+/* the canvas sits behind the page, so the page must not paint over it */
+html.gl body {
+  background: transparent;
+}
+
+/* the canvas draws these now; the HTML keeps its place, links and selection */
+html.gl .gl-text {
+  -webkit-text-fill-color: transparent;
+}
+html.gl .gl-media img {
   opacity: 0;
 }
-
-.title[data-anim="load"] [data-l],
-.title[data-in] [data-l] {
-  animation: title-in 1.5s var(--ease-out-quint) backwards;
-  animation-delay: calc(var(--i) * 70ms + var(--delay, 0ms));
+html.gl ::selection {
+  background: color-mix(in srgb, var(--fg) 35%, transparent);
 }
 
-@keyframes title-in {
-  from {
-    opacity: 0;
-    filter: blur(14px);
-    transform: translate3d(0.45em, 0, 0) scale(1.12);
-  }
+/* and the canvas does the reveals and the scroll effects */
+html.gl :is(.rise, .rise-view, .sweep) {
+  animation: none;
+}
+html.gl .lean {
+  transform: none;
+}
+html.gl .split {
+  text-shadow: none;
 }
 
-/* Touch screens: letters fade and slide in without the blur (one filter per
-   letter is heavy on a phone GPU), and anchors glide natively since the
-   smooth-scroll library is not loaded there. */
-@keyframes title-in-lite {
-  from {
-    opacity: 0;
-    transform: translate3d(0.45em, 0, 0) scale(1.12);
-  }
-}
-@media (pointer: coarse) {
-  .title[data-anim="load"] [data-l],
-  .title[data-in] [data-l] {
-    animation-name: title-in-lite;
-  }
-}
-@media (pointer: coarse) and (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-}
+/* ---------- preloader, sound sliders ---------- */
 
-/* ---------- the toolkit's orbits (sections/skills.tsx) ---------- */
-@keyframes orbit {
+/* up only while <html> has .pre; gives way by itself if the script never runs */
+@keyframes pre-give-up {
   to {
-    transform: rotate(360deg);
+    visibility: hidden;
   }
 }
-
-/* ---------- prologue sunrise ---------- */
-@keyframes sunrise {
-  from {
-    opacity: 0;
-    transform: translate(-50%, -50%) scale(0.25);
+.preloader {
+  display: none;
+}
+html.pre .preloader {
+  display: grid;
+  animation: pre-give-up 0s 12s forwards;
+}
+/* the warning rises in, row after row, once the count is done */
+.gate-row {
+  opacity: 0;
+  transform: translateY(1.5rem);
+  transition:
+    opacity 0.8s var(--ease-out),
+    transform 0.8s var(--ease-out);
+  transition-delay: calc(var(--i) * 90ms);
+}
+.gate[data-shown="true"] .gate-row {
+  opacity: 1;
+  transform: none;
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.4;
   }
 }
-
-@keyframes limb-in {
-  from {
-    opacity: 0;
-    transform: translate(-50%, 6vh);
-  }
+.gate[data-shown="true"] .gate-enter {
+  animation: breathe 2.4s 1.2s ease-in-out infinite;
 }
-
 @media (prefers-reduced-motion: reduce) {
-  .title [data-l],
-  .anim {
+  .gate-row {
+    transition: none;
+  }
+  .gate-enter {
     animation: none !important;
-    opacity: 1 !important;
   }
 }
+
+/* entering: the whole screen lets go slowly instead of vanishing */
+.preloader.leaving {
+  display: grid;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 1.2s var(--ease-out);
+}
+
+/* a slider as a line and a tick */
+.knob {
+  appearance: none;
+  height: 1.25rem;
+  background: linear-gradient(currentColor, currentColor) center / 100% 1px no-repeat;
+}
+.knob::-webkit-slider-thumb {
+  appearance: none;
+  width: 2px;
+  height: 0.875rem;
+  background: currentColor;
+}
+.knob::-moz-range-thumb {
+  width: 2px;
+  height: 0.875rem;
+  border: 0;
+  border-radius: 0;
+  background: currentColor;
+}
+
+/* theme change: a plain cross-fade of the whole page */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.6s;
+}
+
+
