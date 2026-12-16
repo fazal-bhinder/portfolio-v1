@@ -121,10 +121,10 @@ a:is(:hover, :focus-visible) .out {
 
 @keyframes sweep {
   from {
-    clip-path: inset(-10% 100% -10% -5%);
+    clip-path: inset(-10% 100% -40% -5%);
   }
   to {
-    clip-path: inset(-10% -5% -10% -5%);
+    clip-path: inset(-10% -5% -40% -5%); /* room below for the g's tail */
   }
 }
 

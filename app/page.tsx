@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties } from "react";
 import { projects, slugOf, type Project } from "./data/projects";
+import { experience } from "./data/experience";
 import { RESUME_URL } from "./data/links";
 import { Footer } from "./components/footer";
 
@@ -132,6 +133,27 @@ export default function Home() {
               </Link>
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section className="px-2.5 pt-24 lg:pt-48">
+        <h2 data-gl="text" className="mb-8">
+          experience <sup className="opacity-55">({experience.length})</sup>
+        </h2>
+        <ul className="grid grid-cols-12 gap-x-5 gap-y-12 lg:gap-y-20" data-links>
+          {experience.map((job) => (
+            <li key={job.id} data-gl="text" className="rise-view col-span-12 grid grid-cols-subgrid">
+              <p className="col-span-12 mb-2 lowercase opacity-55 lg:col-span-2 lg:mb-0 lg:text-right">{job.duration}</p>
+              <div className="col-span-12 lg:col-span-8">
+                <h3 className="text-d2 lowercase tracking-[-0.03em]">{job.company}</h3>
+                <p className="mt-1 lowercase opacity-55">{job.position}</p>
+                <p className="mt-4 max-w-[40ch] text-d2 lowercase tracking-[-0.03em]">{job.summary}</p>
+              </div>
+            </li>
+          ))}
+          <li data-gl="text" className="col-span-12 lg:col-span-8 lg:col-start-3">
+            <Link href="/about">the full record, on the about page</Link>
+          </li>
         </ul>
       </section>
 
