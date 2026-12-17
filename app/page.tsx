@@ -16,7 +16,7 @@ const intro = [
   ["role", "full stack engineer"],
   ["now", "house of dotone: carpetstory, shallymar, the spectre"],
   ["stack", "python, typescript, postgres"],
-  ["based", "jaipur, india"],
+  ["based", "delhi, india"],
 ];
 
 /*

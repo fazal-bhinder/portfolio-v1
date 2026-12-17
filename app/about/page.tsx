@@ -6,7 +6,7 @@ import { Footer } from "../components/footer";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Fazal Singh is a full stack engineer in Jaipur, India, who owns the tech at House of Dotone. Experience, results and toolkit.",
+    "Fazal Singh is a full stack engineer in Delhi, India, who owns the tech at House of Dotone. Experience, results and toolkit.",
 };
 
 const i = (n: number) => ({ "--i": n }) as CSSProperties;
@@ -55,7 +55,7 @@ export default function About() {
 
         <div className="mt-12 grid grid-cols-12 gap-x-5 gap-y-6 lg:mt-24">
           <p data-gl="text" className={`rise col-span-12 lg:col-span-5 lg:col-start-3 ${big}`} style={i(3)}>
-            i’m based in jaipur, india. i take products from the first commit to the day real people depend
+            i’m based in delhi, india. i take products from the first commit to the day real people depend
             on them.
           </p>
           <p data-gl="text" className={`rise col-span-12 lg:col-span-5 lg:col-start-3 ${big}`} style={i(4)}>

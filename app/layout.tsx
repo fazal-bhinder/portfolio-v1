@@ -21,7 +21,7 @@ const grotesk = Host_Grotesk({
 export const metadata: Metadata = {
   title: { default: "Fazal Singh, full stack engineer", template: "%s — Fazal Singh" },
   description:
-    "Fazal Singh, full stack engineer in Jaipur. I own the tech for three brands at House of Dotone, and build my own tools on the side.",
+    "Fazal Singh, full stack engineer in Delhi, India. I own the tech for three brands at House of Dotone, and build my own tools on the side.",
 };
 
 export const viewport: Viewport = {
