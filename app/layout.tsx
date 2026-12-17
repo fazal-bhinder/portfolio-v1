@@ -22,6 +22,7 @@ export const metadata: Metadata = {
   title: { default: "Fazal Singh, full stack engineer", template: "%s — Fazal Singh" },
   description:
     "Fazal Singh, full stack engineer in Delhi, India. I own the tech for three brands at House of Dotone, and build my own tools on the side.",
+  verification: { google: "rYAhM4Kz23Ftq3oT7T9ru0na2ZA7k50ZJ903nYpzVAE" },
 };
 
 export const viewport: Viewport = {
