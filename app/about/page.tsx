@@ -13,7 +13,7 @@ const i = (n: number) => ({ "--i": n }) as CSSProperties;
 
 const numbers = [
   { value: "4–6×", note: "faster on the busiest API path, with answers that match byte for byte." },
-  { value: "846", note: "tests behind the operations backend." },
+  { value: "100+", note: "pull requests merged into open source projects that are not mine." },
   { value: "100", note: "on all four lighthouse scores, on mobile, for my site starter." },
   { value: "<30s", note: "to ingest large jira and github payloads. it used to take minutes." },
 ];

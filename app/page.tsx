@@ -4,6 +4,7 @@ import type { CSSProperties } from "react";
 import { projects, slugOf, type Project } from "./data/projects";
 import { experience } from "./data/experience";
 import { RESUME_URL } from "./data/links";
+import { MERGED_URL, openSource } from "./data/open-source";
 import { Footer } from "./components/footer";
 
 const featured = projects.filter((p) => p.featured);
@@ -153,6 +154,38 @@ export default function Home() {
           ))}
           <li data-gl="text" className="col-span-12 lg:col-span-8 lg:col-start-3">
             <Link href="/about">the full record, on the about page</Link>
+          </li>
+        </ul>
+      </section>
+
+      <section className="px-2.5 pt-24 lg:pt-48">
+        <h2 data-gl="text" className="mb-8">open source</h2>
+        <p data-gl="text" className="rise-view mb-12 max-w-[40ch] text-d2 lowercase tracking-[-0.03em]">
+          100+ merged pull requests across 60+ projects: fixes, tests and docs. a few of them:
+        </p>
+        <ul data-links>
+          {openSource.map((item) => (
+            <li key={item.project} data-gl="text" className="rise-view">
+              <a
+                href={`https://github.com/${item.repo}/pull/${item.pr}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="grid grid-cols-12 gap-x-5 py-1 text-d2 lowercase tracking-[-0.03em]"
+              >
+                <span className="col-span-12 lg:col-span-5 lg:col-start-2">
+                  {item.project}
+                  <span className="out">&#8599;&#xFE0E;</span>
+                </span>
+                <span className="col-span-12 text-[0.8125rem] leading-[1.43] tracking-[-0.01em] opacity-55 lg:col-span-6 lg:text-d2 lg:leading-[1.05] lg:tracking-[-0.03em] lg:opacity-100">
+                  {item.what}
+                </span>
+              </a>
+            </li>
+          ))}
+          <li data-gl="text" className="mt-5 lg:ml-[calc(100%/12)]">
+            <a href={MERGED_URL} target="_blank" rel="noopener noreferrer">
+              all of them, on github<span className="out">&#8599;&#xFE0E;</span>
+            </a>
           </li>
         </ul>
       </section>

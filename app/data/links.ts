@@ -1,5 +1,4 @@
-export const RESUME_URL =
-  "https://drive.google.com/file/d/1pu-8oQ9WYrOHKABGoX17PCGWrdb2Ecz5/view?usp=sharing";
+export const RESUME_URL = "/Fazal_Singh_Resume.pdf";
 
 export const EMAIL = "bhinderfazal@gmail.com";
 
