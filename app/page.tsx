@@ -172,7 +172,7 @@ export default function Home() {
                 rel="noopener noreferrer"
                 className="grid grid-cols-12 gap-x-5 py-1 text-d2 lowercase tracking-[-0.03em]"
               >
-                <span className="col-span-12 lg:col-span-5 lg:col-start-2">
+                <span className="col-span-12 lg:col-span-6">
                   {item.project}
                   <span className="out">&#8599;&#xFE0E;</span>
                 </span>
@@ -182,7 +182,7 @@ export default function Home() {
               </a>
             </li>
           ))}
-          <li data-gl="text" className="mt-5 lg:ml-[calc(100%/12)]">
+          <li data-gl="text" className="mt-5">
             <a href={MERGED_URL} target="_blank" rel="noopener noreferrer">
               all of them, on github<span className="out">&#8599;&#xFE0E;</span>
             </a>
