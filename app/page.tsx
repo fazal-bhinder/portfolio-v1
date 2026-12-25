@@ -41,7 +41,6 @@ function Card({ project, n }: { project: Project; n: number }) {
             src={project.imageSrc}
             alt=""
             placeholder="blur"
-            priority={n === 0}
             sizes="(min-width: 1024px) 66vw, 100vw"
             className="lean h-auto w-full"
           />
@@ -97,48 +96,6 @@ export default function Home() {
 
       <section className="px-2.5 pt-24 lg:pt-36">
         <h2 data-gl="text" className="rise mb-8" style={i(14)}>
-          selected work <sup className="opacity-55">({featured.length})</sup>
-        </h2>
-        <ul className="grid grid-cols-12 items-start gap-x-5 gap-y-16 lg:gap-y-40" data-links>
-          {featured.map((project, n) => (
-            <Card key={project.title} project={project} n={n} />
-          ))}
-        </ul>
-      </section>
-
-      <section className="px-2.5 pt-24 lg:pt-48">
-        <h2 data-gl="text" className="mb-8">
-          archive <sup className="opacity-55">({archive.length})</sup>
-        </h2>
-        <div data-gl="text" className="mb-5 hidden grid-cols-12 gap-x-5 opacity-55 lg:grid">
-          <div className="col-span-1">N°</div>
-          <div className="col-span-5">project</div>
-          <div className="col-span-3">what</div>
-          <div className="col-span-3">year</div>
-        </div>
-        <ul data-links>
-          {archive.map((project, n) => (
-            <li key={project.title} data-gl="text" className="rise-view">
-              <Link
-                href={`/work/${slugOf(project)}`}
-                className="grid grid-cols-12 gap-x-5 py-1 text-d2 lowercase tracking-[-0.03em]"
-              >
-                <span className="col-span-2 lg:col-span-1">{no(featured.length + n + 1)}</span>
-                <span className="col-span-10 lg:col-span-5">{project.title}</span>
-                <span className="col-span-10 col-start-3 text-[0.8125rem] leading-[1.43] tracking-[-0.01em] opacity-55 lg:col-span-3 lg:col-start-auto lg:text-d2 lg:leading-[1.05] lg:tracking-[-0.03em] lg:opacity-100">
-                  {project.kind}
-                </span>
-                <span className="hidden lg:col-span-3 lg:block">
-                  {project.year}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </section>
-
-      <section className="px-2.5 pt-24 lg:pt-48">
-        <h2 data-gl="text" className="mb-8">
           experience <sup className="opacity-55">({experience.length})</sup>
         </h2>
         <ul className="grid grid-cols-12 gap-x-5 gap-y-12 lg:gap-y-20" data-links>
@@ -187,6 +144,48 @@ export default function Home() {
               all of them, on github<span className="out">&#8599;&#xFE0E;</span>
             </a>
           </li>
+        </ul>
+      </section>
+
+      <section className="px-2.5 pt-24 lg:pt-48">
+        <h2 data-gl="text" className="mb-8">
+          selected work <sup className="opacity-55">({featured.length})</sup>
+        </h2>
+        <ul className="grid grid-cols-12 items-start gap-x-5 gap-y-16 lg:gap-y-40" data-links>
+          {featured.map((project, n) => (
+            <Card key={project.title} project={project} n={n} />
+          ))}
+        </ul>
+      </section>
+
+      <section className="px-2.5 pt-24 lg:pt-48">
+        <h2 data-gl="text" className="mb-8">
+          archive <sup className="opacity-55">({archive.length})</sup>
+        </h2>
+        <div data-gl="text" className="mb-5 hidden grid-cols-12 gap-x-5 opacity-55 lg:grid">
+          <div className="col-span-1">N°</div>
+          <div className="col-span-5">project</div>
+          <div className="col-span-3">what</div>
+          <div className="col-span-3">year</div>
+        </div>
+        <ul data-links>
+          {archive.map((project, n) => (
+            <li key={project.title} data-gl="text" className="rise-view">
+              <Link
+                href={`/work/${slugOf(project)}`}
+                className="grid grid-cols-12 gap-x-5 py-1 text-d2 lowercase tracking-[-0.03em]"
+              >
+                <span className="col-span-2 lg:col-span-1">{no(featured.length + n + 1)}</span>
+                <span className="col-span-10 lg:col-span-5">{project.title}</span>
+                <span className="col-span-10 col-start-3 text-[0.8125rem] leading-[1.43] tracking-[-0.01em] opacity-55 lg:col-span-3 lg:col-start-auto lg:text-d2 lg:leading-[1.05] lg:tracking-[-0.03em] lg:opacity-100">
+                  {project.kind}
+                </span>
+                <span className="hidden lg:col-span-3 lg:block">
+                  {project.year}
+                </span>
+              </Link>
+            </li>
+          ))}
         </ul>
       </section>
 
