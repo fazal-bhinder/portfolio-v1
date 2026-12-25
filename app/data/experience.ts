@@ -32,9 +32,9 @@ export const experience: Experience[] = [
         detail: "The dashboard the team runs the brands from. Next.js, and live: Postgres streams each change to it.",
       },
       {
-        title: "MCP tools",
+        title: "Work by asking",
         detail:
-          "26 tools that let Claude and other AI assistants brief the team, draft replies and update tickets, within each person's permissions.",
+          "The team can ask Claude which leads need an answer and get a draft reply. It sees only what that person may see, and it never sends. Built on an MCP server.",
       },
       {
         title: "Revenue OS",
@@ -49,7 +49,7 @@ export const experience: Experience[] = [
       "Own the tech build for House of Dotone's three brands, with merge and deploy authority.",
       "Run the operations backend (FastAPI, Postgres with pgvector) on Oracle Cloud's free tier: approval-gated email replies, WhatsApp, Discord approvals, Instagram publishing and Shopify stock.",
       "Built the team console in Next.js, with live updates from Postgres triggers on 29 tables, and moved it, and the Carpetstory site, to Cloudflare Workers.",
-      "Added 26 tools to the backend's MCP server, so AI assistants can work on the same tickets, replies and leads as the team.",
+      "Let the team work by asking an AI assistant: through the backend's MCP server it finds the leads that need an answer, drafts the reply and updates tickets, but never sends.",
       "Built Revenue OS, a multi-company sales CRM with row-level security and an email bridge that never sends twice.",
       "Took over carpetstory.co: domain move, search work in English, French and German, and a public MCP server for the catalogue.",
       "Built shallymar.com and rebuilt thespectre.one.",
